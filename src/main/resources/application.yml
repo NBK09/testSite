@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/zhyldam
+    username: beslan
+    password: ""
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  
+  flyway:
+    enabled: false
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-123456}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
+    
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
