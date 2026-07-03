@@ -1,8 +1,11 @@
-package kz.zhyldam.platform.payment.enums;
+package kz.zhyldam.platform.payment.enums; // объявляет пакет, в котором находится этот Java-файл
 
-public enum PaymentProviderType {
-    MOCK,
-    STRIPE,
-    KASPI,
-    YOOKASSA
-}
+/**
+ * PaymentProviderType — перечисление, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public enum PaymentProviderType { // объявляет перечисление и открывает его область ответственности
+    MOCK, // задает очередной аргумент или элемент списка
+    STRIPE, // задает очередной аргумент или элемент списка
+    KASPI, // задает очередной аргумент или элемент списка
+    YOOKASSA // содержит часть объявления или выражения Java-кода
+} // закрывает текущий блок кода

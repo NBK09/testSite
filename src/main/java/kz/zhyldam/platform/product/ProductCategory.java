@@ -1,11 +1,14 @@
-package kz.zhyldam.platform.product;
+package kz.zhyldam.platform.product; // объявляет пакет, в котором находится этот Java-файл
 
-public enum ProductCategory {
+/**
+ * ProductCategory — перечисление, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public enum ProductCategory { // объявляет перечисление и открывает его область ответственности
 
-    SMARTPHONES,
-    LAPTOPS,
-    HEADPHONES,
-    CONSOLES,
-    ACCESSORIES
+    SMARTPHONES, // задает очередной аргумент или элемент списка
+    LAPTOPS, // задает очередной аргумент или элемент списка
+    HEADPHONES, // задает очередной аргумент или элемент списка
+    CONSOLES, // задает очередной аргумент или элемент списка
+    ACCESSORIES // содержит часть объявления или выражения Java-кода
 
-}
+} // закрывает текущий блок кода

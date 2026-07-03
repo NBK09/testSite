@@ -1,8 +1,11 @@
-package kz.zhyldam.platform.common.exception;
+package kz.zhyldam.platform.common.exception; // объявляет пакет, в котором находится этот Java-файл
 
-public class ProductNotFoundException extends RuntimeException{
+/**
+ * ProductNotFoundException — класс, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public class ProductNotFoundException extends RuntimeException{ // объявляет класс и открывает его область ответственности
 
-    public ProductNotFoundException(Long productId){
-        super("Product with id " + productId + " not found");
-    }
-}
+    public ProductNotFoundException(Long productId){ // открывает тело метода, конструктора или управляющего блока
+        super("Product with id " + productId + " not found"); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
+} // закрывает текущий блок кода

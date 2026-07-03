@@ -1,4 +1,4 @@
-package kz.zhyldam.platform.cart.service;
+package kz.zhyldam.platform.cart.service; // объявляет пакет, в котором находится этот Java-файл
 
 import kz.zhyldam.platform.cart.DTO.AddCartItemRequest;
 import kz.zhyldam.platform.cart.DTO.CartResponse;
@@ -20,116 +20,119 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service
-@Transactional(readOnly = true)
-public class CartService {
+@Service // применяет аннотацию @Service к следующему элементу
+@Transactional(readOnly = true) // применяет аннотацию @Transactional к следующему элементу
+/**
+ * CartService — класс, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public class CartService { // объявляет класс и открывает его область ответственности
 
-    private final CartRepository cartRepository;
-    private final CartItemRepository cartItemRepository;
-    private final ProductRepository productRepository;
-    private final CurrentUserService currentUserService;
-    private final CartMapper cartMapper;
+    private final CartRepository cartRepository; // объявляет неизменяемую зависимость или поле класса
+    private final CartItemRepository cartItemRepository; // объявляет неизменяемую зависимость или поле класса
+    private final ProductRepository productRepository; // объявляет неизменяемую зависимость или поле класса
+    private final CurrentUserService currentUserService; // объявляет неизменяемую зависимость или поле класса
+    private final CartMapper cartMapper; // объявляет неизменяемую зависимость или поле класса
 
-    public CartService(
-            CartRepository cartRepository,
-            CartItemRepository cartItemRepository,
-            ProductRepository productRepository,
-            CurrentUserService currentUserService,
-            CartMapper cartMapper
-    ) {
-        this.cartRepository = cartRepository;
-        this.cartItemRepository = cartItemRepository;
-        this.productRepository = productRepository;
-        this.currentUserService = currentUserService;
-        this.cartMapper = cartMapper;
-    }
+    public CartService( // объявляет поле, метод или вложенный элемент класса
+            CartRepository cartRepository, // задает очередной аргумент или элемент списка
+            CartItemRepository cartItemRepository, // задает очередной аргумент или элемент списка
+            ProductRepository productRepository, // задает очередной аргумент или элемент списка
+            CurrentUserService currentUserService, // задает очередной аргумент или элемент списка
+            CartMapper cartMapper // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        this.cartRepository = cartRepository; // выполняет присваивание или настройку значения
+        this.cartItemRepository = cartItemRepository; // выполняет присваивание или настройку значения
+        this.productRepository = productRepository; // выполняет присваивание или настройку значения
+        this.currentUserService = currentUserService; // выполняет присваивание или настройку значения
+        this.cartMapper = cartMapper; // выполняет присваивание или настройку значения
+    } // закрывает текущий блок кода
 
-    @Transactional
-    public CartResponse getCart(Jwt jwt) {
-        AppUser user = currentUserService.getCurrentUser(jwt);
-        Cart cart = getOrCreateCart(user);
+    @Transactional // применяет аннотацию @Transactional к следующему элементу
+    public CartResponse getCart(Jwt jwt) { // открывает тело метода, конструктора или управляющего блока
+        AppUser user = currentUserService.getCurrentUser(jwt); // создает локальную переменную и присваивает ей значение
+        Cart cart = getOrCreateCart(user); // создает локальную переменную и присваивает ей значение
 
-        return cartMapper.toResponse(cart);
-    }
+        return cartMapper.toResponse(cart); // возвращает результат из метода
+    } // закрывает текущий блок кода
 
-    @Transactional
-    public CartResponse addItem(Jwt jwt, AddCartItemRequest request) {
-        AppUser user = currentUserService.getCurrentUser(jwt);
-        Cart cart = getOrCreateCart(user);
-        Product product = getAvailableProduct(request.productId());
+    @Transactional // применяет аннотацию @Transactional к следующему элементу
+    public CartResponse addItem(Jwt jwt, AddCartItemRequest request) { // открывает тело метода, конструктора или управляющего блока
+        AppUser user = currentUserService.getCurrentUser(jwt); // создает локальную переменную и присваивает ей значение
+        Cart cart = getOrCreateCart(user); // создает локальную переменную и присваивает ей значение
+        Product product = getAvailableProduct(request.productId()); // создает локальную переменную и присваивает ей значение
 
-        Integer requestedQuantity = request.quantity();
+        Integer requestedQuantity = request.quantity(); // создает локальную переменную и присваивает ей значение
 
-        CartItem cartItem = cartItemRepository.findByCartAndProduct(cart, product)
-                .orElse(null);
+        CartItem cartItem = cartItemRepository.findByCartAndProduct(cart, product) // создает локальную переменную и присваивает ей значение
+                .orElse(null); // выполняет инструкцию и завершает ее точкой с запятой
 
-        if (cartItem == null) {
-            validateStock(product, requestedQuantity);
+        if (cartItem == null) { // открывает тело метода, конструктора или управляющего блока
+            validateStock(product, requestedQuantity); // выполняет инструкцию и завершает ее точкой с запятой
 
-            CartItem newItem = new CartItem(product, requestedQuantity);
-            cart.addItem(newItem);
-        } else {
-            Integer newQuantity = cartItem.getQuantity() + requestedQuantity;
-            validateStock(product, newQuantity);
+            CartItem newItem = new CartItem(product, requestedQuantity); // создает локальную переменную и присваивает ей значение
+            cart.addItem(newItem); // выполняет инструкцию и завершает ее точкой с запятой
+        } else { // открывает область видимости элемента
+            Integer newQuantity = cartItem.getQuantity() + requestedQuantity; // создает локальную переменную и присваивает ей значение
+            validateStock(product, newQuantity); // выполняет инструкцию и завершает ее точкой с запятой
 
-            cartItem.changeQuantity(newQuantity);
-        }
+            cartItem.changeQuantity(newQuantity); // выполняет инструкцию и завершает ее точкой с запятой
+        } // закрывает текущий блок кода
 
-        return cartMapper.toResponse(cart);
-    }
+        return cartMapper.toResponse(cart); // возвращает результат из метода
+    } // закрывает текущий блок кода
 
-    @Transactional
-    public CartResponse updateItemQuantity(Jwt jwt, Long productId, UpdateCartItemRequest request) {
-        AppUser user = currentUserService.getCurrentUser(jwt);
-        Cart cart = getOrCreateCart(user);
-        Product product = getAvailableProduct(productId);
+    @Transactional // применяет аннотацию @Transactional к следующему элементу
+    public CartResponse updateItemQuantity(Jwt jwt, Long productId, UpdateCartItemRequest request) { // открывает тело метода, конструктора или управляющего блока
+        AppUser user = currentUserService.getCurrentUser(jwt); // создает локальную переменную и присваивает ей значение
+        Cart cart = getOrCreateCart(user); // создает локальную переменную и присваивает ей значение
+        Product product = getAvailableProduct(productId); // создает локальную переменную и присваивает ей значение
 
-        CartItem cartItem = cartItemRepository.findByCartAndProduct(cart, product)
-                .orElseThrow(() -> new CartItemNotFoundException(productId));
+        CartItem cartItem = cartItemRepository.findByCartAndProduct(cart, product) // создает локальную переменную и присваивает ей значение
+                .orElseThrow(() -> new CartItemNotFoundException(productId)); // выполняет инструкцию и завершает ее точкой с запятой
 
-        validateStock(product, request.quantity());
+        validateStock(product, request.quantity()); // выполняет инструкцию и завершает ее точкой с запятой
 
-        cartItem.changeQuantity(request.quantity());
+        cartItem.changeQuantity(request.quantity()); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return cartMapper.toResponse(cart);
-    }
+        return cartMapper.toResponse(cart); // возвращает результат из метода
+    } // закрывает текущий блок кода
 
-    @Transactional
-    public void removeItem(Jwt jwt, Long productId) {
-        AppUser user = currentUserService.getCurrentUser(jwt);
-        Cart cart = getOrCreateCart(user);
-        Product product = productRepository.findById(productId)
-                .orElseThrow(() -> new ProductNotFoundException(productId));
+    @Transactional // применяет аннотацию @Transactional к следующему элементу
+    public void removeItem(Jwt jwt, Long productId) { // открывает тело метода, конструктора или управляющего блока
+        AppUser user = currentUserService.getCurrentUser(jwt); // создает локальную переменную и присваивает ей значение
+        Cart cart = getOrCreateCart(user); // создает локальную переменную и присваивает ей значение
+        Product product = productRepository.findById(productId) // создает локальную переменную и присваивает ей значение
+                .orElseThrow(() -> new ProductNotFoundException(productId)); // выполняет инструкцию и завершает ее точкой с запятой
 
-        CartItem cartItem = cartItemRepository.findByCartAndProduct(cart, product)
-                .orElseThrow(() -> new CartItemNotFoundException(productId));
+        CartItem cartItem = cartItemRepository.findByCartAndProduct(cart, product) // создает локальную переменную и присваивает ей значение
+                .orElseThrow(() -> new CartItemNotFoundException(productId)); // выполняет инструкцию и завершает ее точкой с запятой
 
-        cart.removeItem(cartItem);
-    }
+        cart.removeItem(cartItem); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    private Cart getOrCreateCart(AppUser user) {
-        return cartRepository.findByAppUser(user)
-                .orElseGet(() -> cartRepository.save(new Cart(user)));
-    }
+    private Cart getOrCreateCart(AppUser user) { // открывает тело метода, конструктора или управляющего блока
+        return cartRepository.findByAppUser(user) // возвращает результат из метода
+                .orElseGet(() -> cartRepository.save(new Cart(user))); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    private Product getAvailableProduct(Long productId) {
-        Product product = productRepository.findById(productId)
-                .orElseThrow(() -> new ProductNotFoundException(productId));
+    private Product getAvailableProduct(Long productId) { // открывает тело метода, конструктора или управляющего блока
+        Product product = productRepository.findById(productId) // создает локальную переменную и присваивает ей значение
+                .orElseThrow(() -> new ProductNotFoundException(productId)); // выполняет инструкцию и завершает ее точкой с запятой
 
-        if (!Boolean.TRUE.equals(product.getActive())) {
-            throw new ProductNotAvailableException(productId);
-        }
+        if (!Boolean.TRUE.equals(product.getActive())) { // открывает тело метода, конструктора или управляющего блока
+            throw new ProductNotAvailableException(productId); // выбрасывает исключение с описанием ошибки
+        } // закрывает текущий блок кода
 
-        return product;
-    }
+        return product; // возвращает результат из метода
+    } // закрывает текущий блок кода
 
-    private void validateStock(Product product, Integer requestedQuantity) {
-        if (requestedQuantity > product.getStockQuantity()) {
-            throw new InsufficientStockException(
-                    product.getId(),
-                    requestedQuantity,
-                    product.getStockQuantity()
-            );
-        }
-    }
-}
+    private void validateStock(Product product, Integer requestedQuantity) { // открывает тело метода, конструктора или управляющего блока
+        if (requestedQuantity > product.getStockQuantity()) { // открывает тело метода, конструктора или управляющего блока
+            throw new InsufficientStockException( // выбрасывает исключение с описанием ошибки
+                    product.getId(), // задает очередной аргумент или элемент списка
+                    requestedQuantity, // задает очередной аргумент или элемент списка
+                    product.getStockQuantity() // продолжает вызов метода или объявление параметров
+            ); // выполняет инструкцию и завершает ее точкой с запятой
+        } // закрывает текущий блок кода
+    } // закрывает текущий блок кода
+} // закрывает текущий блок кода

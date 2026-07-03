@@ -1,9 +1,12 @@
-package kz.zhyldam.platform.payment.enums;
+package kz.zhyldam.platform.payment.enums; // объявляет пакет, в котором находится этот Java-файл
 
-public enum PaymentStatus {
-    CREATED,
-    PENDING,
-    SUCCEEDED,
-    FAILED,
-    CANCELLED
-}
+/**
+ * PaymentStatus — перечисление, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public enum PaymentStatus { // объявляет перечисление и открывает его область ответственности
+    CREATED, // задает очередной аргумент или элемент списка
+    PENDING, // задает очередной аргумент или элемент списка
+    SUCCEEDED, // задает очередной аргумент или элемент списка
+    FAILED, // задает очередной аргумент или элемент списка
+    CANCELLED // содержит часть объявления или выражения Java-кода
+} // закрывает текущий блок кода

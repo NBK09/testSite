@@ -1,6 +1,9 @@
-package kz.zhyldam.platform.payment.enums;
+package kz.zhyldam.platform.payment.enums; // объявляет пакет, в котором находится этот Java-файл
 
-public enum PaymentMethod {
-    MOCK,
-    CARD
-}
+/**
+ * PaymentMethod — перечисление, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public enum PaymentMethod { // объявляет перечисление и открывает его область ответственности
+    MOCK, // задает очередной аргумент или элемент списка
+    CARD // содержит часть объявления или выражения Java-кода
+} // закрывает текущий блок кода

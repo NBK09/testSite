@@ -1,4 +1,4 @@
-package kz.zhyldam.platform.cart.controller;
+package kz.zhyldam.platform.cart.controller; // объявляет пакет, в котором находится этот Java-файл
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -22,128 +22,131 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 
-@Validated
-@RestController
-@RequestMapping("/api/cart")
-@Tag(name = "Cart", description = "Cart manager API")
-public class CartController {
+@Validated // применяет аннотацию @Validated к следующему элементу
+@RestController // применяет аннотацию @RestController к следующему элементу
+@RequestMapping("/api/cart") // применяет аннотацию @RequestMapping к следующему элементу
+@Tag(name = "Cart", description = "Cart manager API") // применяет аннотацию @Tag к следующему элементу
+/**
+ * CartController — класс, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public class CartController { // объявляет класс и открывает его область ответственности
 
-    private final CartService cartService;
+    private final CartService cartService; // объявляет неизменяемую зависимость или поле класса
 
-    public CartController(CartService cartService) {
-        this.cartService = cartService;
-    }
+    public CartController(CartService cartService) { // открывает тело метода, конструктора или управляющего блока
+        this.cartService = cartService; // выполняет присваивание или настройку значения
+    } // закрывает текущий блок кода
 
-    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH)
-    @GetMapping
-    @Operation(
-            summary = "Get cart",
-            description = "Returns information about the current state of the cart."
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Cart found",
-            content = @Content(schema = @Schema(implementation = CartResponse.class))
-    )
-    @ApiResponse(
-            responseCode = "401",
-            description = "User is not authenticated",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    public ResponseEntity<CartResponse> getCart(@AuthenticationPrincipal Jwt jwt) {
-        return ResponseEntity.ok(cartService.getCart(jwt));
-    }
+    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH) // применяет аннотацию @SecurityRequirement к следующему элементу
+    @GetMapping // применяет аннотацию @GetMapping к следующему элементу
+    @Operation( // применяет аннотацию @Operation к следующему элементу
+            summary = "Get cart", // выполняет присваивание или настройку значения
+            description = "Returns information about the current state of the cart." // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "200", // выполняет присваивание или настройку значения
+            description = "Cart found", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = CartResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "401", // выполняет присваивание или настройку значения
+            description = "User is not authenticated", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    public ResponseEntity<CartResponse> getCart(@AuthenticationPrincipal Jwt jwt) { // открывает тело метода, конструктора или управляющего блока
+        return ResponseEntity.ok(cartService.getCart(jwt)); // возвращает результат из метода
+    } // закрывает текущий блок кода
 
-    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH)
-    @PostMapping("/items")
-    @Operation(
-            summary = "Add product to cart",
-            description = "Adding a product to the cart"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Add cart items",
-            content = @Content(schema = @Schema(implementation = CartResponse.class))
-    )
-    @ApiResponse(
-            responseCode = "401",
-            description = "User is not authenticated",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    @ApiResponse(
-            responseCode = "400",
-            description = "Validation error",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    public ResponseEntity<CartResponse> addProductInCart(@AuthenticationPrincipal Jwt jwt
-            , @Valid @RequestBody AddCartItemRequest request) {
-        return ResponseEntity.ok(cartService.addItem(jwt, request));
-    }
+    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH) // применяет аннотацию @SecurityRequirement к следующему элементу
+    @PostMapping("/items") // применяет аннотацию @PostMapping к следующему элементу
+    @Operation( // применяет аннотацию @Operation к следующему элементу
+            summary = "Add product to cart", // выполняет присваивание или настройку значения
+            description = "Adding a product to the cart" // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "200", // выполняет присваивание или настройку значения
+            description = "Add cart items", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = CartResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "401", // выполняет присваивание или настройку значения
+            description = "User is not authenticated", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "400", // выполняет присваивание или настройку значения
+            description = "Validation error", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    public ResponseEntity<CartResponse> addProductInCart(@AuthenticationPrincipal Jwt jwt // объявляет поле, метод или вложенный элемент класса
+            , @Valid @RequestBody AddCartItemRequest request) { // открывает область видимости элемента
+        return ResponseEntity.ok(cartService.addItem(jwt, request)); // возвращает результат из метода
+    } // закрывает текущий блок кода
 
-    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH)
-    @PutMapping("/items/{productId}")
-    @Operation(
-            summary = "Update cart",
-            description = "Updates quantity of a product in the current user's cart"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Update cart",
-            content = @Content(schema = @Schema(implementation = CartResponse.class))
-    )
-    @ApiResponse(
-            responseCode = "401",
-            description = "User is not authenticated",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    @ApiResponse(
-            responseCode = "400",
-            description = "Validation error",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    @ApiResponse(
-            responseCode = "404",
-            description = "Product not found",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    public ResponseEntity<CartResponse> updateCart(
-            @AuthenticationPrincipal Jwt jwt,
-            @Parameter(description = "Product id", example = "1")
-            @PathVariable("productId")
-            @Positive(message = "Product id must be positive")
-            Long productId,
-            @Valid @RequestBody UpdateCartItemRequest request) {
-        CartResponse updateCart = cartService.updateItemQuantity(jwt, productId, request);
-        return ResponseEntity.ok(updateCart);
-    }
+    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH) // применяет аннотацию @SecurityRequirement к следующему элементу
+    @PutMapping("/items/{productId}") // применяет аннотацию @PutMapping к следующему элементу
+    @Operation( // применяет аннотацию @Operation к следующему элементу
+            summary = "Update cart", // выполняет присваивание или настройку значения
+            description = "Updates quantity of a product in the current user's cart" // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "200", // выполняет присваивание или настройку значения
+            description = "Update cart", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = CartResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "401", // выполняет присваивание или настройку значения
+            description = "User is not authenticated", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "400", // выполняет присваивание или настройку значения
+            description = "Validation error", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "404", // выполняет присваивание или настройку значения
+            description = "Product not found", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    public ResponseEntity<CartResponse> updateCart( // объявляет поле, метод или вложенный элемент класса
+            @AuthenticationPrincipal Jwt jwt, // применяет аннотацию @AuthenticationPrincipal Jwt jwt, к следующему элементу
+            @Parameter(description = "Product id", example = "1") // применяет аннотацию @Parameter к следующему элементу
+            @PathVariable("productId") // применяет аннотацию @PathVariable к следующему элементу
+            @Positive(message = "Product id must be positive") // применяет аннотацию @Positive к следующему элементу
+            Long productId, // задает очередной аргумент или элемент списка
+            @Valid @RequestBody UpdateCartItemRequest request) { // применяет аннотацию @Valid @RequestBody UpdateCartItemRequest request) { к следующему элементу
+        CartResponse updateCart = cartService.updateItemQuantity(jwt, productId, request); // создает локальную переменную и присваивает ей значение
+        return ResponseEntity.ok(updateCart); // возвращает результат из метода
+    } // закрывает текущий блок кода
 
-    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH)
-    @DeleteMapping("/items/{productId}")
-    @Operation(
-            summary = "Remove product from cart",
-            description = "Removing items from cart"
-    )
-    @ApiResponse(
-            responseCode = "204",
-            description = "Remove item"
-    )
-    @ApiResponse(
-            responseCode = "401",
-            description = "User is not authenticated",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    @ApiResponse(
-            responseCode = "404",
-            description = "Product not found",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    public ResponseEntity<Void> deleteItemFormCart(
-            @AuthenticationPrincipal Jwt jwt,
-            @Parameter(description = "Product id", example = "1")
-            @PathVariable("productId")
-            @Positive(message = "Product id must be positive")
-            Long productId) {
-        cartService.removeItem(jwt, productId);
-        return ResponseEntity.noContent().build();
-    }
-}
+    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH) // применяет аннотацию @SecurityRequirement к следующему элементу
+    @DeleteMapping("/items/{productId}") // применяет аннотацию @DeleteMapping к следующему элементу
+    @Operation( // применяет аннотацию @Operation к следующему элементу
+            summary = "Remove product from cart", // выполняет присваивание или настройку значения
+            description = "Removing items from cart" // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "204", // выполняет присваивание или настройку значения
+            description = "Remove item" // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "401", // выполняет присваивание или настройку значения
+            description = "User is not authenticated", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "404", // выполняет присваивание или настройку значения
+            description = "Product not found", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    public ResponseEntity<Void> deleteItemFormCart( // объявляет поле, метод или вложенный элемент класса
+            @AuthenticationPrincipal Jwt jwt, // применяет аннотацию @AuthenticationPrincipal Jwt jwt, к следующему элементу
+            @Parameter(description = "Product id", example = "1") // применяет аннотацию @Parameter к следующему элементу
+            @PathVariable("productId") // применяет аннотацию @PathVariable к следующему элементу
+            @Positive(message = "Product id must be positive") // применяет аннотацию @Positive к следующему элементу
+            Long productId) { // открывает область видимости элемента
+        cartService.removeItem(jwt, productId); // выполняет инструкцию и завершает ее точкой с запятой
+        return ResponseEntity.noContent().build(); // возвращает результат из метода
+    } // закрывает текущий блок кода
+} // закрывает текущий блок кода

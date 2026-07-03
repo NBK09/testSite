@@ -1,4 +1,4 @@
-package kz.zhyldam.platform.common.error;
+package kz.zhyldam.platform.common.error; // объявляет пакет, в котором находится этот Java-файл
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
@@ -16,208 +16,211 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.List;
 
-@RestControllerAdvice
-public class GlobalExceptionHandler {
+@RestControllerAdvice // применяет аннотацию @RestControllerAdvice к следующему элементу
+/**
+ * GlobalExceptionHandler — класс, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public class GlobalExceptionHandler { // объявляет класс и открывает его область ответственности
 
-    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class); // объявляет метод или конструктор с указанными параметрами
 
 
-    @ExceptionHandler(ProductNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleProductNotFound(
-            ProductNotFoundException exception,
-            HttpServletRequest request
-    ) {
-        ErrorResponse response = ErrorResponse.of(
-                "PRODUCT_NOT_FOUND",
-                exception.getMessage(),
-                request.getRequestURI()
-        );
+    @ExceptionHandler(ProductNotFoundException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleProductNotFound( // объявляет поле, метод или вложенный элемент класса
+            ProductNotFoundException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        ErrorResponse response = ErrorResponse.of( // создает локальную переменную и присваивает ей значение
+                "PRODUCT_NOT_FOUND", // задает очередной аргумент или элемент списка
+                exception.getMessage(), // задает очередной аргумент или элемент списка
+                request.getRequestURI() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.NOT_FOUND)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.NOT_FOUND) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleValidationError(
-            MethodArgumentNotValidException exception,
-            HttpServletRequest request
-    ) {
-        List<FieldErrorResponse> fieldErrors = exception.getBindingResult()
-                .getFieldErrors()
-                .stream()
-                .map(error -> new FieldErrorResponse(
-                        error.getField(),
-                        error.getDefaultMessage(),
-                        error.getRejectedValue()
-                ))
-                .toList();
+    @ExceptionHandler(MethodArgumentNotValidException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleValidationError( // объявляет поле, метод или вложенный элемент класса
+            MethodArgumentNotValidException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        List<FieldErrorResponse> fieldErrors = exception.getBindingResult() // создает локальную переменную и присваивает ей значение
+                .getFieldErrors() // продолжает вызов метода или объявление параметров
+                .stream() // продолжает вызов метода или объявление параметров
+                .map(error -> new FieldErrorResponse( // содержит часть объявления или выражения Java-кода
+                        error.getField(), // задает очередной аргумент или элемент списка
+                        error.getDefaultMessage(), // задает очередной аргумент или элемент списка
+                        error.getRejectedValue() // продолжает вызов метода или объявление параметров
+                )) // продолжает вызов метода или объявление параметров
+                .toList(); // выполняет инструкцию и завершает ее точкой с запятой
 
-        ErrorResponse response = ErrorResponse.validation(
-                "Request validation failed",
-                request.getRequestURI(),
-                fieldErrors
-        );
+        ErrorResponse response = ErrorResponse.validation( // создает локальную переменную и присваивает ей значение
+                "Request validation failed", // задает очередной аргумент или элемент списка
+                request.getRequestURI(), // задает очередной аргумент или элемент списка
+                fieldErrors // содержит часть объявления или выражения Java-кода
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.BAD_REQUEST) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<ErrorResponse> handleConstraintViolation(
-            ConstraintViolationException exception,
-            HttpServletRequest request
-    ) {
-        List<FieldErrorResponse> fieldErrors = exception.getConstraintViolations()
-                .stream()
-                .map(violation -> new FieldErrorResponse(
-                        violation.getPropertyPath().toString(),
-                        violation.getMessage(),
-                        violation.getInvalidValue()
-                ))
-                .toList();
+    @ExceptionHandler(ConstraintViolationException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleConstraintViolation( // объявляет поле, метод или вложенный элемент класса
+            ConstraintViolationException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        List<FieldErrorResponse> fieldErrors = exception.getConstraintViolations() // создает локальную переменную и присваивает ей значение
+                .stream() // продолжает вызов метода или объявление параметров
+                .map(violation -> new FieldErrorResponse( // содержит часть объявления или выражения Java-кода
+                        violation.getPropertyPath().toString(), // задает очередной аргумент или элемент списка
+                        violation.getMessage(), // задает очередной аргумент или элемент списка
+                        violation.getInvalidValue() // продолжает вызов метода или объявление параметров
+                )) // продолжает вызов метода или объявление параметров
+                .toList(); // выполняет инструкцию и завершает ее точкой с запятой
 
-        ErrorResponse response = ErrorResponse.validation(
-                "Request parameter validation failed",
-                request.getRequestURI(),
-                fieldErrors
-        );
+        ErrorResponse response = ErrorResponse.validation( // создает локальную переменную и присваивает ей значение
+                "Request parameter validation failed", // задает очередной аргумент или элемент списка
+                request.getRequestURI(), // задает очередной аргумент или элемент списка
+                fieldErrors // содержит часть объявления или выражения Java-кода
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.BAD_REQUEST) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ErrorResponse> handleInvalidJson(
-            HttpMessageNotReadableException exception,
-            HttpServletRequest request
-    ) {
-        ErrorResponse response = ErrorResponse.of(
-                "INVALID_JSON",
-                "Request body is invalid or malformed",
-                request.getRequestURI()
-        );
+    @ExceptionHandler(HttpMessageNotReadableException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleInvalidJson( // объявляет поле, метод или вложенный элемент класса
+            HttpMessageNotReadableException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        ErrorResponse response = ErrorResponse.of( // создает локальную переменную и присваивает ей значение
+                "INVALID_JSON", // задает очередной аргумент или элемент списка
+                "Request body is invalid or malformed", // задает очередной аргумент или элемент списка
+                request.getRequestURI() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.BAD_REQUEST) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleUnexpectedError(
-            Exception exception,
-            HttpServletRequest request
-    ) {
-        log.error("Unexpected error on path: {}", request.getRequestURI(), exception);
+    @ExceptionHandler(Exception.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleUnexpectedError( // объявляет поле, метод или вложенный элемент класса
+            Exception exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        log.error("Unexpected error on path: {}", request.getRequestURI(), exception); // выполняет инструкцию и завершает ее точкой с запятой
 
-        ErrorResponse response = ErrorResponse.of(
-                "INTERNAL_SERVER_ERROR",
-                "Unexpected server error",
-                request.getRequestURI()
-        );
+        ErrorResponse response = ErrorResponse.of( // создает локальную переменную и присваивает ей значение
+                "INTERNAL_SERVER_ERROR", // задает очередной аргумент или элемент списка
+                "Unexpected server error", // задает очередной аргумент или элемент списка
+                request.getRequestURI() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.INTERNAL_SERVER_ERROR) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(EmailAlreadyExistsException.class)
-    public ResponseEntity<ErrorResponse> handleEmailAlreadyExists(
-            EmailAlreadyExistsException exception,
-            HttpServletRequest request
-    ) {
-        ErrorResponse response = ErrorResponse.of(
-                "EMAIL_ALREADY_EXISTS",
-                exception.getMessage(),
-                request.getRequestURI()
-        );
+    @ExceptionHandler(EmailAlreadyExistsException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleEmailAlreadyExists( // объявляет поле, метод или вложенный элемент класса
+            EmailAlreadyExistsException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        ErrorResponse response = ErrorResponse.of( // создает локальную переменную и присваивает ей значение
+                "EMAIL_ALREADY_EXISTS", // задает очередной аргумент или элемент списка
+                exception.getMessage(), // задает очередной аргумент или элемент списка
+                request.getRequestURI() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.CONFLICT)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.CONFLICT) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(InvalidCredentialsException.class)
-    public ResponseEntity<ErrorResponse> handleInvalidCredentials(
-            InvalidCredentialsException exception,
-            HttpServletRequest request
-    ) {
-        ErrorResponse response = ErrorResponse.of(
-                "INVALID_CREDENTIALS",
-                exception.getMessage(),
-                request.getRequestURI()
-        );
+    @ExceptionHandler(InvalidCredentialsException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleInvalidCredentials( // объявляет поле, метод или вложенный элемент класса
+            InvalidCredentialsException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        ErrorResponse response = ErrorResponse.of( // создает локальную переменную и присваивает ей значение
+                "INVALID_CREDENTIALS", // задает очередной аргумент или элемент списка
+                exception.getMessage(), // задает очередной аргумент или элемент списка
+                request.getRequestURI() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.UNAUTHORIZED)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.UNAUTHORIZED) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<ErrorResponse> userNotFoundException(
-            UserNotFoundException exception,
-            HttpServletRequest request
-    ){
-        log.error("Unexpected error on path: {}", request.getRequestURI(), exception);
+    @ExceptionHandler(UserNotFoundException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> userNotFoundException( // объявляет поле, метод или вложенный элемент класса
+            UserNotFoundException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ){ // открывает область видимости элемента
+        log.error("Unexpected error on path: {}", request.getRequestURI(), exception); // выполняет инструкцию и завершает ее точкой с запятой
 
-        ErrorResponse response = ErrorResponse.of(
-                "USER_NOT_FOND_EXCEPTION",
-                exception.getMessage(),
-                request.getRequestURI()
-        );
+        ErrorResponse response = ErrorResponse.of( // создает локальную переменную и присваивает ей значение
+                "USER_NOT_FOND_EXCEPTION", // задает очередной аргумент или элемент списка
+                exception.getMessage(), // задает очередной аргумент или элемент списка
+                request.getRequestURI() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.NOT_FOUND)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.NOT_FOUND) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(ProductNotAvailableException.class)
-    public ResponseEntity<ErrorResponse> handleProductNotAvailable(
-            ProductNotAvailableException exception,
-            HttpServletRequest request
-    ) {
-        ErrorResponse response = ErrorResponse.of(
-                "PRODUCT_NOT_AVAILABLE",
-                exception.getMessage(),
-                request.getRequestURI()
-        );
+    @ExceptionHandler(ProductNotAvailableException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleProductNotAvailable( // объявляет поле, метод или вложенный элемент класса
+            ProductNotAvailableException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        ErrorResponse response = ErrorResponse.of( // создает локальную переменную и присваивает ей значение
+                "PRODUCT_NOT_AVAILABLE", // задает очередной аргумент или элемент списка
+                exception.getMessage(), // задает очередной аргумент или элемент списка
+                request.getRequestURI() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.BAD_REQUEST) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(InsufficientStockException.class)
-    public ResponseEntity<ErrorResponse> handleInsufficientStock(
-            InsufficientStockException exception,
-            HttpServletRequest request
-    ) {
-        ErrorResponse response = ErrorResponse.of(
-                "INSUFFICIENT_STOCK",
-                exception.getMessage(),
-                request.getRequestURI()
-        );
+    @ExceptionHandler(InsufficientStockException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleInsufficientStock( // объявляет поле, метод или вложенный элемент класса
+            InsufficientStockException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        ErrorResponse response = ErrorResponse.of( // создает локальную переменную и присваивает ей значение
+                "INSUFFICIENT_STOCK", // задает очередной аргумент или элемент списка
+                exception.getMessage(), // задает очередной аргумент или элемент списка
+                request.getRequestURI() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
-                .body(response);
-    }
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.BAD_REQUEST) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
 
-    @ExceptionHandler(CartItemNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleCartItemNotFound(
-            CartItemNotFoundException exception,
-            HttpServletRequest request
-    ) {
-        ErrorResponse response = ErrorResponse.of(
-                "CART_ITEM_NOT_FOUND",
-                exception.getMessage(),
-                request.getRequestURI()
-        );
+    @ExceptionHandler(CartItemNotFoundException.class) // применяет аннотацию @ExceptionHandler к следующему элементу
+    public ResponseEntity<ErrorResponse> handleCartItemNotFound( // объявляет поле, метод или вложенный элемент класса
+            CartItemNotFoundException exception, // задает очередной аргумент или элемент списка
+            HttpServletRequest request // содержит часть объявления или выражения Java-кода
+    ) { // открывает область видимости элемента
+        ErrorResponse response = ErrorResponse.of( // создает локальную переменную и присваивает ей значение
+                "CART_ITEM_NOT_FOUND", // задает очередной аргумент или элемент списка
+                exception.getMessage(), // задает очередной аргумент или элемент списка
+                request.getRequestURI() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity
-                .status(HttpStatus.NOT_FOUND)
-                .body(response);
-    }
-}
+        return ResponseEntity // возвращает результат из метода
+                .status(HttpStatus.NOT_FOUND) // продолжает вызов метода или объявление параметров
+                .body(response); // выполняет инструкцию и завершает ее точкой с запятой
+    } // закрывает текущий блок кода
+} // закрывает текущий блок кода

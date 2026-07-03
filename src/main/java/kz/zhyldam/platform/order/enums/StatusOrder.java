@@ -1,12 +1,15 @@
-package kz.zhyldam.platform.order.enums;
+package kz.zhyldam.platform.order.enums; // объявляет пакет, в котором находится этот Java-файл
 
-public enum StatusOrder {
-    CREATED,
-    PENDING_PAYMENT,
-    PAID,
-    PAYMENT_FAILED,
-    PROCESSING,
-    SHIPPED,
-    DELIVERED,
-    CANCELLED
-}
+/**
+ * StatusOrder — перечисление, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public enum StatusOrder { // объявляет перечисление и открывает его область ответственности
+    CREATED, // задает очередной аргумент или элемент списка
+    PENDING_PAYMENT, // задает очередной аргумент или элемент списка
+    PAID, // задает очередной аргумент или элемент списка
+    PAYMENT_FAILED, // задает очередной аргумент или элемент списка
+    PROCESSING, // задает очередной аргумент или элемент списка
+    SHIPPED, // задает очередной аргумент или элемент списка
+    DELIVERED, // задает очередной аргумент или элемент списка
+    CANCELLED // содержит часть объявления или выражения Java-кода
+} // закрывает текущий блок кода

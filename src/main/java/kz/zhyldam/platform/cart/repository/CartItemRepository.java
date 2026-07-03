@@ -1,4 +1,4 @@
-package kz.zhyldam.platform.cart.repository;
+package kz.zhyldam.platform.cart.repository; // объявляет пакет, в котором находится этот Java-файл
 
 import kz.zhyldam.platform.cart.model.Cart;
 import kz.zhyldam.platform.cart.model.CartItem;
@@ -7,9 +7,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
 
-public interface CartItemRepository extends JpaRepository<CartItem, Long> {
+/**
+ * CartItemRepository — интерфейс, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public interface CartItemRepository extends JpaRepository<CartItem, Long> { // объявляет интерфейс и открывает его область ответственности
 
-    Optional<CartItem> findByCartAndProduct(Cart cart, Product product);
+    Optional<CartItem> findByCartAndProduct(Cart cart, Product product); // выполняет инструкцию и завершает ее точкой с запятой
 
-    void deleteByCartAndProduct(Cart cart, Product product);
-}
+    void deleteByCartAndProduct(Cart cart, Product product); // выполняет инструкцию и завершает ее точкой с запятой
+} // закрывает текущий блок кода

@@ -1,4 +1,4 @@
-package kz.zhyldam.platform.users.controller;
+package kz.zhyldam.platform.users.controller; // объявляет пакет, в котором находится этот Java-файл
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -20,51 +20,54 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Validated
-@RestController
-@RequestMapping("/api/users")
-@Tag(name = "Users", description = "User API")
-public class UserController {
+@Validated // применяет аннотацию @Validated к следующему элементу
+@RestController // применяет аннотацию @RestController к следующему элементу
+@RequestMapping("/api/users") // применяет аннотацию @RequestMapping к следующему элементу
+@Tag(name = "Users", description = "User API") // применяет аннотацию @Tag к следующему элементу
+/**
+ * UserController — класс, отвечающий за соответствующую часть бизнес-логики приложения.
+ */
+public class UserController { // объявляет класс и открывает его область ответственности
 
-    private final AppUserRepository appUserRepository;
+    private final AppUserRepository appUserRepository; // объявляет неизменяемую зависимость или поле класса
 
-    public UserController(AppUserRepository appUserRepository) {
-        this.appUserRepository = appUserRepository;
-    }
+    public UserController(AppUserRepository appUserRepository) { // открывает тело метода, конструктора или управляющего блока
+        this.appUserRepository = appUserRepository; // выполняет присваивание или настройку значения
+    } // закрывает текущий блок кода
 
-    @GetMapping("/me")
-    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH)
-    @Operation(
-            summary = "Get current user",
-            description = "Returns current authenticated user information based on JWT token"
-    )
-    @ApiResponse(
-            responseCode = "200",
-            description = "Current user found",
-            content = @Content(schema = @Schema(implementation = CurrentUserResponse.class))
-    )
-    @ApiResponse(
-            responseCode = "401",
-            description = "User is not authenticated",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    @ApiResponse(
-            responseCode = "404",
-            description = "User from token was not found",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
-    )
-    public ResponseEntity<CurrentUserResponse> getCurrentUser(@AuthenticationPrincipal Jwt jwt) {
-        String email = jwt.getSubject();
+    @GetMapping("/me") // применяет аннотацию @GetMapping к следующему элементу
+    @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH) // применяет аннотацию @SecurityRequirement к следующему элементу
+    @Operation( // применяет аннотацию @Operation к следующему элементу
+            summary = "Get current user", // выполняет присваивание или настройку значения
+            description = "Returns current authenticated user information based on JWT token" // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "200", // выполняет присваивание или настройку значения
+            description = "Current user found", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = CurrentUserResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "401", // выполняет присваивание или настройку значения
+            description = "User is not authenticated", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    @ApiResponse( // применяет аннотацию @ApiResponse к следующему элементу
+            responseCode = "404", // выполняет присваивание или настройку значения
+            description = "User from token was not found", // выполняет присваивание или настройку значения
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)) // выполняет присваивание или настройку значения
+    ) // продолжает вызов метода или объявление параметров
+    public ResponseEntity<CurrentUserResponse> getCurrentUser(@AuthenticationPrincipal Jwt jwt) { // открывает тело метода, конструктора или управляющего блока
+        String email = jwt.getSubject(); // создает локальную переменную и присваивает ей значение
 
-        AppUser user = appUserRepository.findByEmail(email).orElseThrow(() -> new UserNotFoundException(email));
+        AppUser user = appUserRepository.findByEmail(email).orElseThrow(() -> new UserNotFoundException(email)); // создает локальную переменную и присваивает ей значение
 
-        CurrentUserResponse currentUserResponse = new CurrentUserResponse(
-                user.getId(),
-                user.getEmail(),
-                user.getRole(),
-                user.getActive()
-        );
+        CurrentUserResponse currentUserResponse = new CurrentUserResponse( // создает локальную переменную и присваивает ей значение
+                user.getId(), // задает очередной аргумент или элемент списка
+                user.getEmail(), // задает очередной аргумент или элемент списка
+                user.getRole(), // задает очередной аргумент или элемент списка
+                user.getActive() // продолжает вызов метода или объявление параметров
+        ); // выполняет инструкцию и завершает ее точкой с запятой
 
-        return ResponseEntity.ok(currentUserResponse);
-    }
-}
+        return ResponseEntity.ok(currentUserResponse); // возвращает результат из метода
+    } // закрывает текущий блок кода
+} // закрывает текущий блок кода
